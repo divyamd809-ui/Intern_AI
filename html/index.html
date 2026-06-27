@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntervAI - Premium AI Mock Interview Platform</title>
+    <meta name="description" content="Prepare for your dream technical and behavioral interviews with real-time voice synthesis, voice transcription, and comprehensive AI evaluation.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="glass-header">
+        <div class="nav-container">
+            <div class="logo-group">
+                <div class="logo-icon"></div>
+                <span class="logo">IntervAI</span>
+            </div>
+            <div class="nav-links">
+                <button id="btn-nav-dashboard" class="nav-link active">Dashboard</button>
+                <button id="btn-nav-history" class="nav-link">History</button>
+            </div>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
+                    <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.364l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                    <svg class="moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container">
+        
+        <!-- ============================================ -->
+        <!-- SCREEN 1: DASHBOARD / CONFIGURATION -->
+        <!-- ============================================ -->
+        <section id="screen-dashboard" class="app-screen active">
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h1>Master Your Next Big Interview</h1>
+                    <p>Select your track, experience level, and practice standard technical and behavioral queries with simulated real-time AI feedback.</p>
+                </div>
+                <div class="quick-stats-grid">
+                    <div class="stat-badge">
+                        <span class="stat-label">Practice Runs</span>
+                        <span id="stat-total-runs" class="stat-number">0</span>
+                    </div>
+                    <div class="stat-badge">
+                        <span class="stat-label">Avg. Score</span>
+                        <span id="stat-avg-score" class="stat-number">0%</span>
+                    </div>
+                    <div class="stat-badge">
+                        <span class="stat-label">Focus Area</span>
+                        <span id="stat-focus-role" class="stat-number">None</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Interview Config Card -->
+                <div class="glass-card config-card">
+                    <div class="card-header">
+                        <h2>Configure Practice Session</h2>
+                        <p class="subtitle">Set up your tailored simulator parameters.</p>
+                    </div>
+                    <form id="setup-form" class="config-form" onsubmit="return false;">
+                        <div class="form-group">
+                            <label for="select-track">Career Track / Domain</label>
+                            <select id="select-track" required>
+                                <option value="frontend">Frontend Software Engineer</option>
+                                <option value="backend">Backend Software Engineer</option>
+                                <option value="system_design">System Architecture & Design</option>
+                                <option value="data_science">Data Science & Analytics</option>
+                                <option value="behavioral">Behavioral (STAR Method)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="select-level">Experience Level</label>
+                                <select id="select-level">
+                                    <option value="junior">Junior (0 - 2 yrs)</option>
+                                    <option value="mid">Mid-Level (2 - 5 yrs)</option>
+                                    <option value="senior">Senior (5+ yrs)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="select-q-count">Question Count</label>
+                                <select id="select-q-count">
+                                    <option value="3">3 Questions</option>
+                                    <option value="5" selected>5 Questions</option>
+                                    <option value="10">10 Questions</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Interaction Mode</label>
+                            <div class="radio-card-group">
+                                <label class="radio-card active">
+                                    <input type="radio" name="input-mode" value="voice" checked>
+                                    <span class="radio-title">Voice + Text</span>
+                                    <span class="radio-desc">Text-to-Speech speaking with microphone input.</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="input-mode" value="text">
+                                    <span class="radio-title">Text Only</span>
+                                    <span class="radio-desc">Read questions and type answers manually.</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="btn-start-interview" class="btn-primary btn-large">
+                            Start Simulator
+                            <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Side: Tips and Progress Summary -->
+                <div class="dashboard-side-panel">
+                    <div class="glass-card status-card">
+                        <h3>Performance Trend</h3>
+                        <div class="chart-container">
+                            <div id="no-chart-msg" class="empty-state">
+                                <p>No completed interviews yet. Finish a practice session to view your progress graph!</p>
+                            </div>
+                            <svg id="trend-chart" class="trend-chart-svg" viewBox="0 0 360 180" style="display:none;"></svg>
+                        </div>
+                    </div>
+
+                    <div class="glass-card tips-card">
+                        <h3>Tips for Success</h3>
+                        <ul class="tips-list">
+                            <li>
+                                <div class="tip-num">1</div>
+                                <div class="tip-content">
+                                    <strong>Be structured:</strong> When answering technical architecture or coding questions, state assumptions first.
+                                </div>
+                            </li>
+                            <li>
+                                <div class="tip-num">2</div>
+                                <div class="tip-content">
+                                    <strong>The STAR method:</strong> For behavioral questions, structure your answers using Situation, Task, Action, and Result.
+                                </div>
+                            </li>
+                            <li>
+                                <div class="tip-num">3</div>
+                                <div class="tip-content">
+                                    <strong>Speak clearly:</strong> If voice mode is on, maintain a steady cadence to ensure highly accurate transcripts.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SCREEN 2: INTERVIEW SIMULATOR ROOM -->
+        <!-- ============================================ -->
+        <section id="screen-interview" class="app-screen">
+            <div class="interview-grid">
+                <!-- AI Visualizer / Avatar Area -->
+                <div class="glass-card interviewer-panel">
+                    <div class="panel-tag">AI Interviewer</div>
+                    
+                    <div class="interviewer-avatar-wrapper">
+                        <!-- Orbit Rings -->
+                        <div class="orbit-ring r1"></div>
+                        <div class="orbit-ring r2"></div>
+                        <!-- Core Avatar -->
+                        <div class="avatar-core">
+                            <div class="pulse-glow"></div>
+                            <div class="ai-face">
+                                <div class="eye left"></div>
+                                <div class="eye right"></div>
+                                <div class="mouth"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ai-status" class="ai-status-label status-idle">
+                        <span class="status-indicator-dot"></span>
+                        <span class="status-text">Ready to begin</span>
+                    </div>
+
+                    <!-- Dynamic soundwave visualization -->
+                    <div class="wave-visualizer" id="voice-visualizer">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    
+                    <div class="audio-feedback-hints">
+                        <span id="audio-hint-text">Configure audio options to listen to questions.</span>
+                    </div>
+                </div>
+
+                <!-- Input Console / Question Area -->
+                <div class="glass-card console-panel">
+                    <div class="console-header">
+                        <div class="question-tracker">
+                            <span class="track-tag" id="label-role-tag">Frontend</span>
+                            <span class="progress-ratio" id="label-q-progress">Question 1 of 5</span>
+                        </div>
+                        <div class="session-timer" id="label-timer" aria-label="Time remaining for this question">00:00</div>
+                    </div>
+
+                    <div class="question-display">
+                        <h2 id="display-question">Preparing your question...</h2>
+                    </div>
+
+                    <div class="answer-section">
+                        <div class="section-label">Your Response:</div>
+                        
+                        <!-- Rich input element supporting both text & voice dictation -->
+                        <div class="textarea-container">
+                            <textarea id="input-response" placeholder="Type your response here or click the microphone to speak..."></textarea>
+                            <div id="dictation-glow" class="glow-border"></div>
+                        </div>
+
+                        <!-- Speech transcription interim status -->
+                        <div id="speech-interim" class="interim-transcript" style="display:none;"></div>
+
+                        <!-- Voice Actions -->
+                        <div id="voice-controls" class="voice-controls-row">
+                            <button id="btn-toggle-mic" class="btn-circle-mic" aria-label="Toggle microphone">
+                                <svg class="mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                                </svg>
+                                <div class="mic-ripple"></div>
+                            </button>
+                            <span id="label-mic-status" class="mic-status-text">Click mic to speak</span>
+                        </div>
+                    </div>
+
+                    <div class="console-actions">
+                        <button id="btn-quit-interview" class="btn-secondary">Quit</button>
+                        <div class="right-actions">
+                            <button id="btn-skip-question" class="btn-tertiary">Skip</button>
+                            <button id="btn-submit-answer" class="btn-primary">
+                                Submit Answer
+                                <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SCREEN 3: PERFORMANCE REPORT -->
+        <!-- ============================================ -->
+        <section id="screen-feedback" class="app-screen">
+            <div class="feedback-layout">
+                <!-- Overview Header Card -->
+                <div class="glass-card feedback-header-card">
+                    <div class="report-meta">
+                        <span class="report-badge">Analysis Completed</span>
+                        <h2 id="feedback-track-title">Senior Frontend Developer Mock</h2>
+                        <p id="feedback-meta-date" class="subtitle">Completed on 26 June 2026</p>
+                    </div>
+                    
+                    <div class="overall-score-panel">
+                        <div class="score-ring-container">
+                            <svg class="score-ring" viewBox="0 0 120 120">
+                                <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+                                <circle id="score-ring-fill" class="ring-fill" cx="60" cy="60" r="50"></circle>
+                            </svg>
+                            <div class="score-display">
+                                <span id="feedback-overall-score" class="score-num">85</span>
+                                <span class="score-total">/100</span>
+                            </div>
+                        </div>
+                        <div class="score-grade-info">
+                            <div class="grade-label">Platform Evaluation:</div>
+                            <div id="feedback-grade-text" class="grade-text grade-pass">Strong Pass</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-score categories grid -->
+                <div class="sub-score-grid">
+                    <div class="glass-card metric-card">
+                        <div class="metric-info">
+                            <h4>Technical Depth & Accuracy</h4>
+                            <p class="subtitle">Evaluation of domain knowledge and precision.</p>
+                        </div>
+                        <div class="metric-meter">
+                            <div id="bar-technical" class="metric-meter-fill" style="width: 80%"></div>
+                            <span id="val-technical" class="metric-percentage">80%</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card metric-card">
+                        <div class="metric-info">
+                            <h4>Clarity & Structure</h4>
+                            <p class="subtitle">Organization, logical flow, and formatting.</p>
+                        </div>
+                        <div class="metric-meter">
+                            <div id="bar-structure" class="metric-meter-fill" style="width: 90%"></div>
+                            <span id="val-structure" class="metric-percentage">90%</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card metric-card">
+                        <div class="metric-info">
+                            <h4>Delivery & Communication</h4>
+                            <p class="subtitle">Articulation, confidence, and filler reduction.</p>
+                        </div>
+                        <div class="metric-meter">
+                            <div id="bar-communication" class="metric-meter-fill" style="width: 85%"></div>
+                            <span id="val-communication" class="metric-percentage">85%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Critique Section -->
+                <div class="glass-card overall-critique-card">
+                    <h3>Executive Summary</h3>
+                    <p id="feedback-critique-summary">Analyzing your responses...</p>
+                </div>
+
+                <!-- Question-by-Question Accordion Breakdown -->
+                <div class="accordion-section">
+                    <h3>Question-by-Question Breakdown</h3>
+                    <div id="feedback-questions-accordion" class="accordion-list">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Navigation buttons -->
+                <div class="feedback-actions">
+                    <button id="btn-feedback-retry" class="btn-secondary btn-large">Retry Session</button>
+                    <button id="btn-feedback-dashboard" class="btn-primary btn-large">Return to Dashboard</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SCREEN 4: HISTORY & ANALYTICS -->
+        <!-- ============================================ -->
+        <section id="screen-history" class="app-screen">
+            <div class="history-layout">
+                <div class="history-header">
+                    <div>
+                        <h1>Session Logs & Analytics</h1>
+                        <p class="subtitle">Track your long-term practice history and growth curve.</p>
+                    </div>
+                    <button id="btn-clear-history" class="btn-danger">
+                        <svg class="danger-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        Clear Database
+                    </button>
+                </div>
+
+                <!-- History list -->
+                <div class="glass-card history-card">
+                    <h3>Completed Interviews</h3>
+                    <div class="history-table-container">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Career Track</th>
+                                    <th>Level</th>
+                                    <th>Questions</th>
+                                    <th>Score</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body">
+                                <!-- Dynamically populated -->
+                            </tbody>
+                        </table>
+                        <div id="history-empty-state" class="empty-state">
+                            <p>No historical sessions found. Complete an interview to save results here!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p>&copy; 2026 IntervAI. Developed with custom Web Speech APIs.</p>
+    </footer>
+
+    <!-- App JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
